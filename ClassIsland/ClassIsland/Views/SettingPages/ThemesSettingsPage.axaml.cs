@@ -140,7 +140,7 @@ public partial class ThemesSettingsPage : SettingsPageBase
                 SuggestedFileName = info.Manifest.Id + ".zip",
                 Title = "打包主题",
                 FileTypeChoices = [
-                    new FilePickerFileType("ClassIsland 主题包")
+                    new FilePickerFileType("ClassIsland鹿山中学定制版 主题包")
                     {
                         Patterns = ["*.zip"]
                     }

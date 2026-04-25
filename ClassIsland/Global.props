@@ -14,10 +14,6 @@
 		<PackageReference Include="ClassIsland.SimpleGitInfoGenerator" PrivateAssets="All"
 						  IncludeAssets="build;analyzers"
 						  Version="1.0.0.1"/>
-
-		<Compile Include="$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)'))/AssemblyInfo.cs">
-			<LinkBase>Properties</LinkBase>
-		</Compile>
 	</ItemGroup>
 	<PropertyGroup>
 		<GitVersion_UpdateAssemblyInfo>true</GitVersion_UpdateAssemblyInfo>
@@ -70,8 +66,8 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<DebugType>full</DebugType>
-		<DebugSymbols>true</DebugSymbols>
+		<DebugType>embedded</DebugType>
+		<DebugSymbols>false</DebugSymbols>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 	</PropertyGroup>
 	

@@ -227,7 +227,7 @@ public partial class WelcomeWindow : MyWindow, INavigationPageFactory
         e.Cancel = true;
         var r = await new ContentDialog()
         {
-            Title = "退出 ClassIsland",
+            Title = "退出 ClassIsland鹿山中学定制版",
             Content = "您需要完成设置才能开始使用本应用。关闭此窗口将直接退出应用。",
             PrimaryButtonText = "退出",
             SecondaryButtonText = "取消",

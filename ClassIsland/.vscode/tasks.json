@@ -7,11 +7,12 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/ClassIsland/ClassIsland.csproj",
+                "${workspaceFolder}/ClassIsland.Desktop/ClassIsland.Desktop.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
-            "problemMatcher": "$msCompile"
+            "problemMatcher": "$msCompile",
+            "group": "build"
         },
         {
             "label": "publish",
@@ -19,7 +20,7 @@
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/ClassIsland/ClassIsland.csproj",
+                "${workspaceFolder}/ClassIsland.Desktop/ClassIsland.Desktop.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -33,9 +34,20 @@
                 "watch",
                 "run",
                 "--project",
-                "${workspaceFolder}/ClassIsland/ClassIsland.csproj"
+                "${workspaceFolder}/ClassIsland.Desktop/ClassIsland.Desktop.csproj"
             ],
             "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "restore",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "restore",
+                "${workspaceFolder}/ClassIsland.Desktop/ClassIsland.Desktop.csproj"
+            ],
+            "problemMatcher": "$msCompile",
+            "group": "build"
         }
     ]
 }

@@ -237,7 +237,7 @@ public class ManagementService : IManagementService
 
         var dialog = new TaskDialog
         {
-            Title = "ClassIsland",
+            Title = "ClassIsland鹿山中学定制版",
             SubHeader = "加入集控",
             Content = $"确定要加入组织 {mf.OrganizationName} 的管理吗？",
             Buttons =

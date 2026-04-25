@@ -61,16 +61,32 @@
                             </Binding.ConverterParameter>
                         </Binding>
                     </Border.IsVisible>
-                    <StackPanel Orientation="Horizontal">
-                        <controls1:WeatherPackIconControl
-                            Code="{Binding SettingsService.Settings.LastWeatherInfo.Current.Weather}"
-                            Height="22" VerticalAlignment="Center" />
-                        <TextBlock VerticalAlignment="Center" Margin="6 0 0 0">
-                            <Run Text="{Binding SettingsService.Settings.LastWeatherInfo.Current.Temperature.Value}">
-                            </Run>
-                            <Run Text="{Binding SettingsService.Settings.LastWeatherInfo.Current.Temperature.Unit}" />
-                        </TextBlock>
-                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding ForecastDays}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="2">
+                                    <TextBlock Text="{Binding Label}"
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="{DynamicResource MainWindowSecondaryFontSize}"/>
+                                    <controls1:WeatherPackIconControl
+                                        Code="{Binding WeatherCode}"
+                                        Height="18" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Temperature}"
+                                               VerticalAlignment="Center"
+                                               FontSize="{DynamicResource MainWindowSecondaryFontSize}"/>
+                                    <TextBlock Text="°"
+                                               VerticalAlignment="Center"
+                                               FontSize="{DynamicResource MainWindowSecondaryFontSize}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </Border>
                 <Border>
                     <Border.IsVisible>

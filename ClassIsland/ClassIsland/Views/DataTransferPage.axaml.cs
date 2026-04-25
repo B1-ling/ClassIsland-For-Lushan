@@ -90,10 +90,10 @@ public partial class DataTransferPage : UserControl
         PopupHelper.DisableAllPopups();
         var file = await PlatformServices.FilePickerService.OpenFilesPickerAsync(new FilePickerOpenOptions()
         {
-            Title = "选择先前版本的 ClassIsland 实例",
+            Title = "选择先前版本的 ClassIsland鹿山中学定制版 实例",
             FileTypeFilter =
             [
-                new FilePickerFileType("ClassIsland 可执行文件")
+                new FilePickerFileType("ClassIsland鹿山中学定制版 可执行文件")
                 {
                     Patterns = ["ClassIsland.exe"]
                 }

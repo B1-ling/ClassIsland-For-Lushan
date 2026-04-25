@@ -41,7 +41,7 @@ public partial class PrivacySettingsPage : SettingsPageBase
         new DocumentReaderWindow()
         {
             Source = new Uri("avares://ClassIsland/Assets/Documents/Privacy_.md"),
-            Title = "ClassIsland 隐私政策"
+            Title = "ClassIsland鹿山中学定制版 隐私政策"
         }.ShowDialog((TopLevel.GetTopLevel(this) as Window)!);
     }
 

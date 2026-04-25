@@ -94,6 +94,22 @@
     <PropertyGroup Condition="'$(Configuration)'=='Debug' Or '$(Configuration)'=='Debug_MSIX'">
         <DefineConstants>$(DefineConstants);TRACE;DEBUG</DefineConstants>
     </PropertyGroup>
+    
+    <!-- 按编译序号命名输出文件夹 -->
+    <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+        <BuildCounterFile>$([System.IO.Path]::Combine($(MSBuildProjectDirectory), '.build_counter'))</BuildCounterFile>
+        <BuildCounter Condition="Exists('$(BuildCounterFile)')">$([System.IO.File]::ReadAllText('$(BuildCounterFile)').Trim())</BuildCounter>
+        <BuildCounter Condition="!Exists('$(BuildCounterFile)')">0</BuildCounter>
+        <NextBuildCounter>$([MSBuild]::Add($(BuildCounter), 1))</NextBuildCounter>
+        <BuildFolderName>build_$([System.String]::Format('{0:D3}', $(NextBuildCounter)))</BuildFolderName>
+        <OutputPath>$([System.IO.Path]::Combine($(MSBuildProjectDirectory), 'bin', 'Debug', '$(BuildFolderName)'))</OutputPath>
+    </PropertyGroup>
+    
+    <!-- 编译完成后更新计数器 -->
+    <Target Name="UpdateBuildCounter" AfterTargets="Build" Condition="'$(Configuration)'=='Debug'">
+        <WriteLinesToFile File="$(BuildCounterFile)" Lines="$(NextBuildCounter)" Overwrite="true" Encoding="UTF-8"/>
+        <Message Text="编译序号: $(NextBuildCounter) -> 输出文件夹: $(BuildFolderName)" Importance="high"/>
+    </Target>
     <PropertyGroup Condition="'$(Platforms_MacOs)'=='true'">
 <!--        <RuntimeIdentifier>osx-arm64</RuntimeIdentifier>-->
     </PropertyGroup>

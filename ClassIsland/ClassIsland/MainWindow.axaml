@@ -1,11 +1,11 @@
-﻿<Window x:Class="ClassIsland.MainWindow"
+<Window x:Class="ClassIsland.MainWindow"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ClassIsland"
         mc:Ignorable="d"
-        Title="ClassIsland" 
+        Title="ClassIsland鹿山中学定制版" 
         Height="1"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:controls="clr-namespace:ClassIsland.Controls"
@@ -359,27 +359,39 @@
                                                                 HorizontalAlignment="Stretch"
                                                                 Settings="{Binding}"
                                                                 IsOverlayOpen="{Binding ViewModel.IsOverlayOpened, Mode=OneWay, RelativeSource={RelativeSource AncestorType=local:MainWindow}}">
-                                                                <editMode:EditableComponentsListBox
-                                                                    ItemsSource="{Binding Children}"
-                                                                    Classes="root-components-control"
-                                                                    Tag="{Binding}"
-                                                                    AttachedToVisualTree="ListBoxMainWindowLineSettings_OnAttachedToVisualTree"
-                                                                    DetachedFromVisualTree="ListBoxMainWindowLineSettings_OnDetachedFromVisualTree"
-                                                                    SelectionChanged="SelectorComponents_OnSelectionChanged"
-                                                                    ShowComponentSettingsCommand="{Binding $parent[local:MainWindow].ShowComponentSettingsCommand}"
-                                                                    ClipToBounds="False">
-                                                                    <editMode:EditableComponentsListBox.ItemTemplate>
-                                                                        <DataTemplate>
-                                                                            <ci:ComponentPresenter
-                                                                                IsOnMainWindow="True"
-                                                                                IsRootComponent="True"
-                                                                                Settings="{Binding}"
-                                                                                HidingRules="{Binding HidingRules, Mode=OneWay}"
-                                                                                HideOnRule="{Binding HideOnRule, Mode=OneWay}"
-                                                                                Margin="6 0" />
-                                                                        </DataTemplate>
-                                                                    </editMode:EditableComponentsListBox.ItemTemplate>
-                                                                </editMode:EditableComponentsListBox>
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="Auto"/>
+                                                                        <ColumnDefinition Width="*"/>
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <Image Grid.Column="0"
+                                                                           Source="/Assets/LeftIslandDecor.png"
+                                                                           Stretch="Uniform"
+                                                                           Height="28"
+                                                                           VerticalAlignment="Center"
+                                                                           Margin="0 0 8 0"/>
+                                                                    <editMode:EditableComponentsListBox Grid.Column="1"
+                                                                        ItemsSource="{Binding Children}"
+                                                                        Classes="root-components-control"
+                                                                        Tag="{Binding}"
+                                                                        AttachedToVisualTree="ListBoxMainWindowLineSettings_OnAttachedToVisualTree"
+                                                                        DetachedFromVisualTree="ListBoxMainWindowLineSettings_OnDetachedFromVisualTree"
+                                                                        SelectionChanged="SelectorComponents_OnSelectionChanged"
+                                                                        ShowComponentSettingsCommand="{Binding $parent[local:MainWindow].ShowComponentSettingsCommand}"
+                                                                        ClipToBounds="False">
+                                                                        <editMode:EditableComponentsListBox.ItemTemplate>
+                                                                            <DataTemplate>
+                                                                                <ci:ComponentPresenter
+                                                                                    IsOnMainWindow="True"
+                                                                                    IsRootComponent="True"
+                                                                                    Settings="{Binding}"
+                                                                                    HidingRules="{Binding HidingRules, Mode=OneWay}"
+                                                                                    HideOnRule="{Binding HideOnRule, Mode=OneWay}"
+                                                                                    Margin="6 0" />
+                                                                            </DataTemplate>
+                                                                        </editMode:EditableComponentsListBox.ItemTemplate>
+                                                                    </editMode:EditableComponentsListBox>
+                                                                </Grid>
                                                             </controls:MainWindowLine>
                                                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                                                         Classes="items-valign-center"

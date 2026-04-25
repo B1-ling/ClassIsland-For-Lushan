@@ -15,7 +15,7 @@
         <TextBlock Text="基本" HorizontalAlignment="Center"
                    Margin="0 0 0 4"
                    Theme="{StaticResource SubtitleTextBlockStyle}"/>
-        <TextBlock Text="配置 ClassIsland 的基本设置。" HorizontalAlignment="Center"
+        <TextBlock Text="配置 ClassIsland鹿山中学定制版 的基本设置。" HorizontalAlignment="Center"
                    Margin="0 0 0 8"/>
         
         <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE304;}"

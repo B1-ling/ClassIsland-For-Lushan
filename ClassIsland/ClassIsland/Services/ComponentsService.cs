@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -45,6 +45,10 @@ public class ComponentsService : ObservableRecipient, IComponentsService
                     new ComponentSettings
                     {
                         Id = "1db2017d-e374-4bc6-9d57-0b4adf03a6b8"
+                    },
+                    new ComponentSettings
+                    {
+                        Id = "CA495086-E297-4BEB-9603-C5C1C1A8551E"
                     }
                 }
             }

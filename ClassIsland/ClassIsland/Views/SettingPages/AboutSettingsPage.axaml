@@ -1,4 +1,4 @@
-﻿<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.AboutSettingsPage"
+<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.AboutSettingsPage"
       xmlns="https://github.com/avaloniaui"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -281,7 +281,7 @@
                 <Border Margin="12 16 18 0"
                         MaxWidth="{StaticResource SettingsContainerWidth}">
                     <TextBlock FontWeight="Normal"
-                               Text="关于 ClassIsland"
+                               Text="关于 ClassIsland鹿山中学定制版"
                                VerticalAlignment="Bottom"
                                Theme="{StaticResource TitleTextBlockStyle}"
                                Margin="0 8"/>
@@ -289,7 +289,7 @@
             </Grid>
         </controls1:StickyScrollViewer.HeaderContent>
         <StackPanel Classes="settings-container ">
-            <controls3:SettingsExpander Header="ClassIsland"
+            <controls3:SettingsExpander Header="ClassIsland鹿山中学定制版"
                                         IsExpanded="True">
                 <controls3:SettingsExpander.Footer>
                     <TextBlock Text="{x:Static local:AboutSettingsPage.DisplayVersion}"

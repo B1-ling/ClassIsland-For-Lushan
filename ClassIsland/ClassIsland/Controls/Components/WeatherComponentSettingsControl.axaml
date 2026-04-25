@@ -19,7 +19,8 @@
                 
                 <controls1:SettingsExpander IconSource="{ci:FluentIconSource &#xEFD7;}"
                                             Header="显示天气信息"
-                                            Description="显示当前天气信息摘要。">
+                                            Description="显示当前天气信息摘要。"
+                                            IsExpanded="{Binding Settings.ShowMainWeatherInfo, Mode=OneWay}">
                     <controls1:SettingsExpander.Footer>
                         <StackPanel Orientation="Horizontal" Spacing="4"
                                     Classes="items-valign-center">
@@ -36,6 +37,20 @@
                             <ToggleSwitch IsChecked="{Binding Settings.ShowMainWeatherInfo}"/>
                         </StackPanel>
                     </controls1:SettingsExpander.Footer>
+                    <controls1:SettingsExpanderItem Content="显示日期"
+                                                    IconSource="{ci:FluentIconSource &#xE787;}"
+                                                    Description="选择要显示哪些天的天气预报。">
+                        <controls1:SettingsExpanderItem.IsVisible>
+                            <Binding Path="Settings.ShowMainWeatherInfo"/>
+                        </controls1:SettingsExpanderItem.IsVisible>
+                        <controls1:SettingsExpanderItem.Footer>
+                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                <CheckBox IsChecked="{Binding Settings.ShowToday}" Content="今天"/>
+                                <CheckBox IsChecked="{Binding Settings.ShowTomorrow}" Content="明天"/>
+                                <CheckBox IsChecked="{Binding Settings.ShowDayAfterTomorrow}" Content="后天"/>
+                            </StackPanel>
+                        </controls1:SettingsExpanderItem.Footer>
+                    </controls1:SettingsExpanderItem>
                 </controls1:SettingsExpander>
                 
                 <controls1:SettingsExpander IconSource="{ci:FluentIconSource &#xF431;}"

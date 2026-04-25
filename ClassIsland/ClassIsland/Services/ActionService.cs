@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
@@ -248,7 +248,7 @@ public class ActionService : IActionService
         ));
 
         ActionMenuTree.Add(
-            new ActionMenuTreeGroup("ClassIsland", "\ue454",
+            new ActionMenuTreeGroup("ClassIsland鹿山中学定制版", "\ue454",
             new ActionMenuTreeItem("classisland.app.quit", "退出 ClassIsland", "\ue0df"),
             new ActionMenuTreeItem("classisland.app.restart", "重启 ClassIsland", "\ue0bd")
         ));

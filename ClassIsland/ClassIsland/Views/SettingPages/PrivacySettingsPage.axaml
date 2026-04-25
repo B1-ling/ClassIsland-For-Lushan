@@ -1,4 +1,4 @@
-﻿<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.PrivacySettingsPage"
+<controls:SettingsPageBase x:Class="ClassIsland.Views.SettingPages.PrivacySettingsPage"
       xmlns="https://github.com/avaloniaui"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -24,7 +24,7 @@
                     <Run Text="更多信息请见">
                     </Run>
                     <HyperlinkButton Click="HyperlinkMsAppCenter_OnClick">
-                        《ClassIsland 隐私政策》
+                        《ClassIsland鹿山中学定制版 隐私政策》
                     </HyperlinkButton>
                     。
                 </TextBlock>

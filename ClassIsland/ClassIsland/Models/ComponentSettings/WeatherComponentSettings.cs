@@ -67,14 +67,58 @@ public class WeatherComponentSettings : ObservableRecipient
         }
     }
 
-    /// <summary>
-    /// 0 - 当前天气+气温 <br/>
-    /// 1 - 湿度 <br/>
-    /// 2 - 风力 <br/>
-    /// 3 - AQI <br/>
-    /// 4 - 气压 <br/>
-    /// 5 - 体感温度 <br/>
-    /// </summary>
+    private int _forecastDateOffset = 7;
+
+    public int ForecastDateOffset
+    {
+        get => _forecastDateOffset;
+        set
+        {
+            if (value == _forecastDateOffset) return;
+            _forecastDateOffset = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ShowToday));
+            OnPropertyChanged(nameof(ShowTomorrow));
+            OnPropertyChanged(nameof(ShowDayAfterTomorrow));
+        }
+    }
+
+    public bool ShowToday
+    {
+        get => (_forecastDateOffset & 1) != 0;
+        set
+        {
+            if (value == ShowToday) return;
+            _forecastDateOffset = value ? (_forecastDateOffset | 1) : (_forecastDateOffset & ~1);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ForecastDateOffset));
+        }
+    }
+
+    public bool ShowTomorrow
+    {
+        get => (_forecastDateOffset & 2) != 0;
+        set
+        {
+            if (value == ShowTomorrow) return;
+            _forecastDateOffset = value ? (_forecastDateOffset | 2) : (_forecastDateOffset & ~2);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ForecastDateOffset));
+        }
+    }
+
+    public bool ShowDayAfterTomorrow
+    {
+        get => (_forecastDateOffset & 4) != 0;
+        set
+        {
+            if (value == ShowDayAfterTomorrow) return;
+            _forecastDateOffset = value ? (_forecastDateOffset | 4) : (_forecastDateOffset & ~4);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(ForecastDateOffset));
+        }
+    }
+
     public int MainWeatherInfoKind
     {
         get => _mainWeatherInfoKind;

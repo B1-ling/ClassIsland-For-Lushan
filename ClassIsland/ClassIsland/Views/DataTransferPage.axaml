@@ -26,13 +26,13 @@
                             <TextBlock Text="数据迁移" HorizontalAlignment="Center"
                                        Margin="0 0 0 4"
                                        Theme="{StaticResource SubtitleTextBlockStyle}" />
-                            <TextBlock Text="向 ClassIsland 导入或从 ClassIsland 导出数据。"
+                            <TextBlock Text="向 ClassIsland鹿山中学定制版 导入或从 ClassIsland鹿山中学定制版 导出数据。"
                                        HorizontalAlignment="Center"
                                        Margin="0 0 0 8" />
                             <TabControl Classes="compact">
                                 <TabItem Header="导入">
                                     <StackPanel Classes="animated-intro" Spacing="2">
-                                        <controls:SettingsExpander Header="ClassIsland 1.7.0.x"
+                                        <controls:SettingsExpander Header="ClassIsland鹿山中学定制版 1.7.0.x"
                                                                    IsClickEnabled="True"
                                                                    Click="SettingsExpanderImportFromClassIsland1_OnClick">
                                             <controls:SettingsExpander.IconSource>

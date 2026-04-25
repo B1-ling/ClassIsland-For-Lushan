@@ -2605,7 +2605,7 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
     [JsonIgnore]
     public bool ShowSellingAnnouncement
     {
-        get => GlobalStorageService.GetValue("ShowSellingAnnouncement") is "1" or null;
+        get => GlobalStorageService.GetValue("ShowSellingAnnouncement") is "0";
         set
         {
             try

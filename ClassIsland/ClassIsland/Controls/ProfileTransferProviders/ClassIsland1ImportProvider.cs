@@ -19,10 +19,10 @@ public class ClassIsland1ImportProvider : GenericImportProviderBase
     
     public ClassIsland1ImportProvider() : base()
     {
-        ImportFileHeader = "ClassIsland 1.x 课表文件路径";
+        ImportFileHeader = "ClassIsland鹿山中学定制版 1.x 课表文件路径";
         FileTypes =
         [
-            new FilePickerFileType("ClassIsland 1.x 课表文件")
+            new FilePickerFileType("ClassIsland鹿山中学定制版 1.x 课表文件")
             {
                 Patterns = ["*.json"]
             }
