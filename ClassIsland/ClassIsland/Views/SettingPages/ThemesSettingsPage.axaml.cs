@@ -78,20 +78,6 @@ public partial class ThemesSettingsPage : SettingsPageBase
         OpenDrawer("ErrorInfoDrawer", dataContext: info.Error?.ToString());
     }
 
-    private void ButtonOpenThemeFolder_OnClick(object sender, RoutedEventArgs e)
-    {
-        Process.Start(new ProcessStartInfo()
-        {
-            FileName = ClassIsland.Services.XamlThemeService.ThemesPath,
-            UseShellExecute = true
-        });
-    }
-
-    private void ListBoxCategory_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        ViewModel.UpdateMergedThemes();
-    }
-
     private void ButtonRestart_OnClick(object sender, RoutedEventArgs e)
     {
         RequestRestart();
@@ -102,13 +88,6 @@ public partial class ThemesSettingsPage : SettingsPageBase
     {
         ViewModel.XamlThemeService.RequestDownloadTheme(id);
     }
-
-    private async void ButtonBase_OnClick(object sender, RoutedEventArgs e)
-    {
-        await ViewModel.PluginMarketService.RefreshPluginSourceAsync();
-        ViewModel.UpdateMergedThemes();
-    }
-    
 
     [RelayCommand]
     private void UninstallTheme(ThemeInfo info)
@@ -164,36 +143,23 @@ public partial class ThemesSettingsPage : SettingsPageBase
         }
     }
 
-    private void ButtonAgreeAgreement_OnClick(object sender, RoutedEventArgs e)
+    private void ListBoxThemes_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        ViewModel.SettingsService.Settings.IsThemeWarningVisible = false;
-    }
-
-    private void ToggleButtonIsThemeEnabled_OnIsCheckedChanged(object? sender, RoutedEventArgs e)
-    {
-        if (sender is not ToggleSwitch { DataContext: KeyValuePair<string, ThemeInfo> kvp } switcher)
+        if (sender is not ListBox listBox)
         {
             return;
         }
 
-        if (switcher.IsChecked.Equals(true) && !ViewModel.XamlThemeService.EnabledThemes.Contains(kvp.Key))
+        var selectedItem = listBox.SelectedItem as KeyValuePair<string, ThemeInfo>?;
+        if (selectedItem == null)
         {
-            ViewModel.XamlThemeService.EnabledThemes.Add(kvp.Key);
-        }
-
-        if (switcher.IsChecked.Equals(true))
-            return;
-        if (ViewModel.XamlThemeService.EnabledThemes.Count <= 1)
-        {
-            this.ShowWarningToast("您必须启用至少一个主题，以保证主界面有显示样式可用。");
-            Dispatcher.UIThread.InvokeAsync(() => switcher.IsChecked = true);
             return;
         }
-        ViewModel.XamlThemeService.EnabledThemes.Remove(kvp.Key);
-    }
 
-    private void ButtonOpenThemeLoadOrderDrawer_OnClick(object? sender, RoutedEventArgs e)
-    {
-        OpenDrawer("ThemeSortingDrawer");
+        var (key, _) = selectedItem.Value;
+        var enabledThemes = ViewModel.XamlThemeService.EnabledThemes;
+        enabledThemes.Clear();
+        enabledThemes.Add(key);
+        RequestRestart();
     }
 }

@@ -36,6 +36,7 @@ public class ComponentsService : ObservableRecipient, IComponentsService
         {
             new MainWindowLineSettings()
             {
+                IsMainLine = true,
                 Children =
                 {
                     new ComponentSettings

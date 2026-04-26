@@ -871,3 +871,41 @@ dotnet build ClassIsland.Desktop/ClassIsland.Desktop.csproj -c Debug
 dotnet clean
 dotnet build ClassIsland.Desktop/ClassIsland.Desktop.csproj -c Debug
 ```
+
+---
+
+## 终端命令执行状态判断规则 ⚠️
+
+**重要规则**：在执行终端命令时，必须根据以下规则判断命令是否执行完成：
+
+### 判断标准
+
+**命令执行完成**的标志：终端最后一行显示类似以下格式的提示符
+```
+(TraeAI-7) C:\Users\Lenovo.LAPTOP-N9F3B7O8
+```
+或者
+```
+定制版\ClassIsland [0:0] $
+```
+
+**命令未执行完**：终端最后一行**不显示**上述提示符，例如：
+- 显示下载进度条（如 `███ 1024 KB / 14.0 MB`）
+- 显示正在运行的日志输出
+- 没有任何新输出
+
+### 正确做法
+
+- ❌ **不要**看到命令一启动就认为执行完了
+- ❌ **不要**看到输出就认为执行完了
+- ✅ **必须**等待终端出现正常的命令提示符后才算执行完成
+- ✅ 如果命令还没执行完，使用 `CheckCommandStatus` 工具继续等待检查
+
+### 示例
+
+当执行 `winget install` 安装软件时：
+```
+正在下载 https://github.com/cli/cli/releases/download/v2.91.0/gh_2.91.0_windows_amd64.msi
+  ██▏                             1024 KB / 14.0 MB
+```
+这种情况下命令**还在执行中**，需要继续等待，不能认为命令已经完成。

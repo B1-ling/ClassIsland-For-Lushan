@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Core.ComponentModels;
@@ -21,7 +21,6 @@ public partial class ThemesSettingsViewModel : ObservableObject
     [ObservableProperty] private bool _isThemeOperationsPopupOpened = false;
     [ObservableProperty] private bool _isThemeMarketOperationsPopupOpened = false;
     [ObservableProperty] private ThemeIndexItem? _selectedThemeIndexInfo;
-    [ObservableProperty] private int _themeCategoryIndex = 1;
     [ObservableProperty] private string _themeFilterText = "";
     [ObservableProperty] private bool _isDragEntering = false;
     
@@ -51,11 +50,7 @@ public partial class ThemesSettingsViewModel : ObservableObject
     private bool ThemeSourceFilter(KeyValuePair<string, ThemeInfo> kvp)
     {
         var info = kvp.Value;
-        if (!info.IsLocal && ThemeCategoryIndex == 1)
-        {
-            return false;
-        }
-        if (!info.IsAvailableOnMarket && ThemeCategoryIndex == 0)
+        if (!info.IsLocal)
         {
             return false;
         }

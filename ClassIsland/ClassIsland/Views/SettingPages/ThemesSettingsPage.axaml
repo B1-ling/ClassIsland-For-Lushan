@@ -32,40 +32,7 @@
             x:TypeArguments="local:ThemesSettingsPage"
             Data="{Binding}"
             x:Key="BindingProxy"/>
-        <Grid Width="300" x:Key="ThemeSortingDrawer" RowDefinitions="Auto, *" Margin="16 16 16 0">
-            <StackPanel Grid.Row="0">
-                <TextBlock Text="主题加载顺序" Theme="{StaticResource SubtitleTextBlockStyle}"
-                           Margin="0 0 0 4" />
-                <TextBlock Text="主题将按照以下的顺序加载，后加载的主题可以覆盖前面主题的样式。拖动以对主题进行排序。" TextWrapping="Wrap"
-                           Margin="0 0 0 16" />
-            </StackPanel>
-            <ListBox Grid.Row="1" ItemsSource="{Binding ViewModel.XamlThemeService.EnabledThemes}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <ci:TouchDragThumb Classes="in-listbox"/>
-                            <Border DataContext="{Binding Converter={StaticResource ThemeDictionaryAccessConverter}}"
-                                    VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Manifest.Name}" />
-                            </Border>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-                <ListBox.Styles>
-                    <Style Selector="ListBoxItem">
-                        <Setter Property="Interaction.Behaviors">
-                            <BehaviorCollectionTemplate>
-                                <BehaviorCollection>
-                                    <ci:AdvancedItemDragBehavior HorizontalDragThreshold="33550336" VerticalDragThreshold="3"
-                                                                 Orientation="Vertical"/>
-                                </BehaviorCollection>
-                            </BehaviorCollectionTemplate>
-                        </Setter>
-                    </Style>
-                </ListBox.Styles>
-            </ListBox>
-        </Grid>
-            <!--<Style TargetType="Canvas">
+        <!--<Style TargetType="Canvas">
             <Setter Property="UseLayoutRounding" Value="True"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="RenderOptions.EdgeMode" Value="Aliased"/>
@@ -82,43 +49,23 @@
             </controls:InfoBar.ActionButton>
         </controls:InfoBar>
 
-        <Grid Row="1" ColumnDefinitions="*,Auto" IsVisible="{Binding !ViewModel.SettingsService.Settings.IsThemeWarningVisible}">
-            <TabStrip Grid.Column="0" Classes="compact"
-                      SelectionChanged="ListBoxCategory_OnSelectionChanged"
-                      SelectedIndex="{Binding ViewModel.ThemeCategoryIndex}">
-                <TabStripItem>市场</TabStripItem>
-                <TabStripItem>已安装</TabStripItem>
-            </TabStrip>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Theme="{StaticResource TransparentButton}"
+                    Click="ButtonLoadThemes_OnClick">
+                <ci:IconText Glyph="&#xe0bd;" Text="重载主题" />
+            </Button>
+        </StackPanel>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button Theme="{StaticResource TransparentButton}"
-                        Click="ButtonBase_OnClick">
-                    <ci:IconText Glyph="&#xe0b5;" Text="刷新市场" />
-                </Button>
-                <Button Theme="{StaticResource TransparentButton}"
-                        Click="ButtonLoadThemes_OnClick">
-                    <ci:IconText Glyph="&#xe0bd;" Text="重载主题" />
-                </Button>
-                <Button Theme="{StaticResource TransparentButton}"
-                        Click="ButtonOpenThemeFolder_OnClick">
-                    <ci:IconText Glyph="&#xe88d;" Text="打开主题文件夹…" />
-                </Button>
-                <Button Theme="{StaticResource TransparentButton}"
-                        Click="ButtonOpenThemeLoadOrderDrawer_OnClick">
-                    <ci:IconText Glyph="&#xe13f;" Text="主题加载顺序" />
-                </Button>
-            </StackPanel>
-        </Grid>
-
-        <StackPanel Grid.Row="2" Grid.Column="0" IsVisible="{Binding !ViewModel.SettingsService.Settings.IsThemeWarningVisible}">
+        <StackPanel Grid.Row="2">
             <ProgressBar IsIndeterminate="True"
                          IsVisible="{Binding ViewModel.PluginMarketService.IsLoadingPluginSource}"/>
         </StackPanel>
-        
+
 
         <ListBox Grid.Row="3" 
                  ItemsSource="{Binding ViewModel.MergedThemesFiltered.Items}"
-                 IsVisible="{Binding !ViewModel.SettingsService.Settings.IsThemeWarningVisible}">
+                 SelectionMode="Single"
+                 SelectionChanged="ListBoxThemes_OnSelectionChanged">
             <ListBox.ItemContainerTheme>
                 <ControlTheme TargetType="ListBoxItem" >
                     <Setter Property="Padding" Value="0"/>
@@ -200,103 +147,15 @@
                                 <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Orientation="Horizontal"
                                             HorizontalAlignment="Right"
                                             VerticalAlignment="Center"
-                                            Margin="0 -8"
-                                            IsEnabled="{Binding Value.DownloadProgress.IsDownloading, Converter={StaticResource InvertBooleanConverter}}">
-                                    <Button Theme="{StaticResource TransparentButton}"
-                                                Content="{ci:FluentIcon &#xe808;}"
-                                                IsVisible="{Binding Value.IsError}"
-                                                Margin="2 0"
-                                                Foreground="Red"
-                                                ToolTip.Tip="加载此主题时发生错误"
-                                                CommandParameter="{Binding Value}"
-                                                Command="{Binding ShowErrorsCommand, RelativeSource={RelativeSource AncestorType=local:ThemesSettingsPage}}" />
-                                    <Button Theme="{StaticResource TransparentButton}"
-                                            Content="{ci:FluentIcon &#xebac;}"
-                                            Margin="2 0"
-                                            IsVisible="{Binding Value.IsLocal}"
-                                            ToolTip.Tip="更多选项…">
-                                        <Button.Flyout>
-                                            <MenuFlyout>
-                                                <MenuItem Icon="{ci:FluentIcon &#xe88d;}" Header="打开主题文件夹…"
-                                                          IsEnabled="{Binding Value.IsExternal}"
-                                                          CommandParameter="{Binding Value}"
-                                                          Command="{Binding Data.OpenFolderCommand, Source={StaticResource BindingProxy}}"/>
-                                                <MenuItem Icon="{ci:FluentIcon &#xE06F;}" Header="打包主题…"
-                                                          IsEnabled="{Binding Value.IsExternal}"
-                                                          CommandParameter="{Binding Value}"
-                                                          Command="{Binding Data.PackageThemeCommandCommand, Source={StaticResource BindingProxy}}"/>
-                                                <Separator/>
-                                                <MenuItem Icon="{ci:FluentIcon &#xe61d;}" Header="卸载主题"
-                                                          IsEnabled="{Binding Value.IsExternal}"
-                                                          IsVisible="{Binding !Value.IsUninstalling}"
-                                                          CommandParameter="{Binding Value}"
-                                                          Command="{Binding Data.UninstallThemeCommand, Source={StaticResource BindingProxy}}"/>
-                                                <MenuItem Icon="{ci:FluentIcon &#xe195;}" Header="撤销卸载"
-                                                          IsEnabled="{Binding Value.IsExternal}"
-                                                          IsVisible="{Binding Value.IsUninstalling}"
-                                                          CommandParameter="{Binding Value}"
-                                                          Command="{Binding Data.UndoUninstallThemeCommand, Source={StaticResource BindingProxy}}"/>
-                                            </MenuFlyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                    <Panel>
-                                        <Button
-                                            ToolTip.Tip="安装"
-                                            Classes="accent"
-                                            CornerRadius="14"
-                                            Width="28" Height="28"
-                                            Padding="0"
-                                            CommandParameter="{Binding Value.Manifest.Id}"
-                                            Command="{Binding Data.InstallThemeCommand, Source={StaticResource BindingProxy}}"
-                                            Content="{ci:FluentIcon &#xE0D2;}">
-                                            <Button.IsVisible>
-                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                                    <Binding Path="Value.IsLocal" Converter="{StaticResource InvertBooleanConverter}"/>
-                                                    <Binding Path="Value.IsAvailableOnMarket"/>
-                                                    <Binding Path="Value.RestartRequired" Converter="{StaticResource InvertBooleanConverter}"/>
-                                                </MultiBinding>
-                                            </Button.IsVisible>
-                                        </Button>
-                                        <Button
-                                            ToolTip.Tip="更新"
-                                            Classes="accent"
-                                            CornerRadius="14"
-                                            Width="28" Height="28"
-                                            Padding="0"
-                                            CommandParameter="{Binding Value.Manifest.Id}"
-                                            Command="{Binding Data.InstallThemeCommand, Source={StaticResource BindingProxy}}"
-                                            Content="{ci:FluentIcon &#xE1A0;}">
-                                            <Button.IsVisible>
-                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                                                    <Binding Path="Value.IsLocal"/>
-                                                    <Binding Path="Value.IsAvailableOnMarket"/>
-                                                    <Binding Path="Value.IsUpdateAvailable"/>
-                                                    <Binding Path="Value.RestartRequired" Converter="{StaticResource InvertBooleanConverter}"/>
-                                                </MultiBinding>
-                                            </Button.IsVisible>
-                                        </Button>
-                                        <controls:ProgressRing Width="28" Height="28" MinWidth="0" MinHeight="0" IsIndeterminate="False"
-                                                                IsVisible="{Binding Value.DownloadProgress.IsDownloading, FallbackValue={x:False}}"
-                                                                Value="{Binding Value.DownloadProgress.Progress}"
-                                                                Maximum="100"/>
-                                    </Panel>
-                                    <Button
-                                        ToolTip.Tip="重启以应用更改"
-                                        CornerRadius="14"
-                                        Width="28" Height="28"
-                                        Click="ButtonRestart_OnClick"
-                                        Content="{ci:FluentIcon &#xE0BC;}"
-                                        Classes="accent" Padding="0"
-                                        IsVisible="{Binding Value.RestartRequired}">
-                                    </Button>
-                                    <ToggleSwitch IsChecked="{Binding Key, Converter={StaticResource ThemeEnabledConverter}}"
-                                                  VerticalAlignment="Center"
-                                                  OnContent="" OffContent=""
-                                                  IsCheckedChanged="ToggleButtonIsThemeEnabled_OnIsCheckedChanged"
-                                                  IsVisible="{Binding Value.IsLocal}"
-                                                  Padding="0 0 -8 0"
-                                                  Margin="4 0 -8 0" />
-                                    
+                                            Margin="0 -8">
+                                    <Border Background="{DynamicResource SystemFillColorSuccessBackgroundBrush}"
+                                            CornerRadius="4"
+                                            Padding="8 4"
+                                            Margin="4 0"
+                                            IsVisible="{Binding Key, Converter={StaticResource ThemeEnabledConverter}}">
+                                        <TextBlock Text="使用中" FontSize="12"
+                                                   Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+                                    </Border>
                                 </StackPanel>
                             </Grid>
                         </Grid>
@@ -304,64 +163,5 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        
-        <Border Grid.Row="0" Grid.RowSpan="4"
-                IsVisible="{Binding ViewModel.SettingsService.Settings.IsThemeWarningVisible}">
-            <ScrollViewer>
-                <StackPanel VerticalAlignment="Center"
-                            HorizontalAlignment="Center">
-                    <Grid HorizontalAlignment="Center" ColumnDefinitions="75,Auto,75">
-                        <Image Grid.Column="0" Source="/Assets/AppLogo.png" />
-                        <ci:FluentIcon Grid.Column="1"
-                                         VerticalAlignment="Center"
-                                         Width="25" Height="25"
-                                         FontSize="25"
-                                         Margin="16 0"
-                                         Glyph="&#xE00C;" />
-                        <ci:FluentIcon Grid.Column="2" Glyph="&#xe6af;"
-                                       VerticalAlignment="Stretch"
-                                       HorizontalAlignment="Stretch"
-                                       FontSize="75"
-                                       Height="75"
-                                       Width="75" />
-                    </Grid>
-                    <TextBlock Text="主题"
-                               HorizontalAlignment="Center"
-                               TextAlignment="Center"
-                               Margin="0 8 0 0"
-                               Theme="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock Margin="0 6 0 0"
-                               TextAlignment="Center"
-                               HorizontalAlignment="Center"
-                               TextWrapping="Wrap"
-                               Width="320">
-                        <Run Text="欢迎使用主题！主题可以修改甚至完全重塑 ClassIsland鹿山中学定制版 主界面的外观。您可以使用主题功能打造出独一无二的 ClassIsland鹿山中学定制版 界面。" />
-
-                    </TextBlock>
-                    <Border Width="320"
-                            Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
-                            Margin="0 8 0 0"
-                            CornerRadius="4"
-                            Padding="8">
-                        <StackPanel>
-                            <ci:FluentIcon Glyph="&#xF430;"
-                                             Margin="0 0 0 4"
-                                             HorizontalAlignment="Center"/>
-                            <TextBlock TextAlignment="Center"
-                                       HorizontalAlignment="Center"
-                                       TextWrapping="Wrap"
-                                       Text="需要注意，主题以 XAML 样式的形式加载，可能存在与部分 ClassIsland鹿山中学定制版 版本不兼容，甚至使应用完全无法使用的情况。并且主题在加载过程中会转译为可执行代码，可以以 ClassIsland鹿山中学定制版 的身份和权限执行任意代码。请不要安装来路不明的主题，开发者也无法保证市场所提供的主题都是绝对安全的。ClassIsland鹿山中学定制版 开发团队对使用主题造成的一切后果概不负责。" />
-                        </StackPanel>
-                    </Border>
-
-                    <Button HorizontalAlignment="Center"
-                            Margin="0 16 0 0"
-                            Classes="accent"
-                            Click="ButtonAgreeAgreement_OnClick">
-                        <ci:IconText Glyph="&#xE424;" Text="同意并开始使用主题"/>
-                    </Button>
-                </StackPanel>
-            </ScrollViewer>
-        </Border>
     </Grid>
 </ci:SettingsPageBase>

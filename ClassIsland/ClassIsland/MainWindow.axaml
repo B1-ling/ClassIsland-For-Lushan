@@ -369,7 +369,8 @@
                                                                            Stretch="Uniform"
                                                                            Height="28"
                                                                            VerticalAlignment="Center"
-                                                                           Margin="0 0 8 0"/>
+                                                                           Margin="0 0 8 0"
+                                                                           IsVisible="{Binding IsMainLine}"/>
                                                                     <editMode:EditableComponentsListBox Grid.Column="1"
                                                                         ItemsSource="{Binding Children}"
                                                                         Classes="root-components-control"
