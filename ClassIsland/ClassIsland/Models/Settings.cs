@@ -516,24 +516,7 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
         }
     }
 
-    [JsonIgnore]
-    public bool IsSentryEnabled
-    {
-        get => GlobalStorageService.GetValue("IsSentryEnabled") is "1" or null;
-        set
-        {
-            try
-            {
-                var envVar = value ? "1" : "0";
-                GlobalStorageService.SetValue("IsSentryEnabled", envVar);
-                OnPropertyChanged();
-            }
-            catch (Exception ex)
-            {
-                IAppHost.GetService<ILogger<Settings>>().LogError(ex, "无法设置 Sentry 启用状态。");
-            }
-        }
-    }
+    #endregion
 
     /// <summary>
     /// TaskBarIcon点击行为
@@ -858,8 +841,6 @@ public class Settings : ObservableRecipient, ILessonControlSettings, INotificati
             OnPropertyChanged();
         }
     }
-
-    #endregion
 
     #region Refreshing
 

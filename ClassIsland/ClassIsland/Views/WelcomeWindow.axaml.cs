@@ -61,9 +61,10 @@ public partial class WelcomeWindow : MyWindow, INavigationPageFactory
 
     public void SetWelcomeExperience(bool isRefreshing, bool isOnboarding, bool isRefreshCompleted)
     {
-        Pages = [   
+        Pages = [
             typeof(WelcomePage),
             typeof(LicensePage),
+            typeof(LushanSettingsPage),
             typeof(RefreshingPage),
             typeof(GeneralPage),
             typeof(ColorThemePage),
@@ -135,6 +136,15 @@ public partial class WelcomeWindow : MyWindow, INavigationPageFactory
     private void CommandBindingNavigateBack_OnExecuted(object? sender, ExecutedRoutedEventArgs e)
     {
         var current = ViewModel.CurrentPage ?? Pages[0];
+
+        if (ViewModel.IsFromPresetPage && current == typeof(FinishPage))
+        {
+            ViewModel.IsFromPresetPage = false;
+            ViewModel.CurrentPage = typeof(LushanSettingsPage);
+            MainFrame.Navigate(typeof(LushanSettingsPage));
+            return;
+        }
+
         var index = Math.Max(Pages.IndexOf(current) - 1, 0);
         var type = Pages[index];
         ViewModel.CurrentPage = type;
@@ -142,7 +152,7 @@ public partial class WelcomeWindow : MyWindow, INavigationPageFactory
     }
 
     [SupportedOSPlatform("windows")]
-    private async Task CreateShortcutsWindows()
+    public async Task CreateShortcutsWindows()
     {
         var startupPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "ClassIsland.lnk");
         var startMenuPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "ClassIsland.lnk");
@@ -162,7 +172,7 @@ public partial class WelcomeWindow : MyWindow, INavigationPageFactory
             await ShortcutHelpers.CreateClassSwapShortcutAsync();
     }
     
-    private async Task CreateShortcutsFreedesktop()
+    public async Task CreateShortcutsFreedesktop()
     {
         var startupPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             ".config/autostart/cn.classisland.app.desktop");

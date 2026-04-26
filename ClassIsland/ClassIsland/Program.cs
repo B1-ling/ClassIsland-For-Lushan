@@ -1,4 +1,4 @@
-﻿using ClassIsland.Models;
+using ClassIsland.Models;
 using System;
 using System.Collections.Generic;
 using System.CommandLine.NamingConventionBinder;
@@ -102,7 +102,7 @@ public static class Program
             }
         }
 
-        var sentryEnabled = GlobalStorageService.GetValue("IsSentryEnabled") is "1" or null;
+        var sentryEnabled = false;
         if (sentryEnabled )
         {
             SentrySdk.Init(ConfigureSentry);

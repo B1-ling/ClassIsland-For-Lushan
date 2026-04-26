@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+             xmlns:ci="http://classisland.tech/schemas/xaml/core"
+             xmlns:views="clr-namespace:ClassIsland.Views"
+             xmlns:welcomePages="clr-namespace:ClassIsland.Views.WelcomePages"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ClassIsland.Views.WelcomePages.LushanSettingsPage">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                Classes="settings-container animated-intro"
+                DataContext="{Binding RelativeSource={RelativeSource AncestorType=welcomePages:LushanSettingsPage}}"
+                MaxWidth="600">
+        <TextBlock Text="鹿山中学预设设置" HorizontalAlignment="Center"
+                   Margin="0 0 0 4"
+                   Theme="{StaticResource SubtitleTextBlockStyle}"/>
+        <TextBlock Text="你的组织（鹿山中学）为你预设了一系列设置，请选择是否接纳。" HorizontalAlignment="Center"
+                   Margin="0 0 0 8"/>
+
+        <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0 0 0 8">
+            <StackPanel Spacing="8">
+                <TextBlock Text="预设内容如下：" FontWeight="Bold" Margin="0 0 0 4"/>
+                <StackPanel Spacing="4" Margin="8 0 0 0">
+                    <TextBlock Text="基本 - 学期开始时间：下半年9月1日，上半年正月十六"/>
+                    <TextBlock Text="颜色主题：黑暗"/>
+                    <TextBlock Text="外观 - 界面缩放：1.40"/>
+                    <TextBlock Text="外观 - 背景不透明度：0.50"/>
+                    <TextBlock Text="外观 - 圆角半径：8.0"/>
+                    <TextBlock Text="系统 - 开机自启：打开"/>
+                    <TextBlock Text="系统 - 创建桌面快捷方式：打开"/>
+                    <TextBlock Text="系统 - 创建开始菜单快捷方式：打开"/>
+                    <TextBlock Text="系统 - 注册Url协议：打开"/>
+                    <TextBlock Text="系统 - 在桌面创建换课快捷方式：关闭"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0 8 0 0">
+            <Button Click="ButtonAccept_OnClick"
+                    Content="同意"
+                    Width="120" Height="36"
+                    Classes="accent"/>
+            <Button Click="ButtonCustom_OnClick"
+                    Content="自定义"
+                    Width="120" Height="36"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center" Margin="0 16 0 0">
+            <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
+                    ToolTip.Tip="上一步"
+                    Content="{ci:FluentIcon &#xE108;, FontSize=18}"
+                    Width="48" Height="48"
+                    CornerRadius="24"
+                    Margin="0 8 0 0"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

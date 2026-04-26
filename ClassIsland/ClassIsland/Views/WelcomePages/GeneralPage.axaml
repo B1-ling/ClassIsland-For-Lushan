@@ -17,7 +17,7 @@
                    Theme="{StaticResource SubtitleTextBlockStyle}"/>
         <TextBlock Text="配置 ClassIsland鹿山中学定制版 的基本设置。" HorizontalAlignment="Center"
                    Margin="0 0 0 8"/>
-        
+
         <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE304;}"
                                         Header="学期开始时间"
                                         Description="设置学期首日，该日期将作为多周轮换课表的计算起点和每周的第一天。">
@@ -29,21 +29,20 @@
                 </StackPanel>
             </controls:SettingsExpander.Footer>
         </controls:SettingsExpander>
-        <controls:SettingsExpander IconSource="{ci:FluentIconSource &#xE4E8;}"
-                                   Header="匿名使用情况分析"
-                                   Description="本应用将通过 SentrySDK 来收集本应用中的使用情况与错误信息，以改进本应用。您的信息会匿名上传，不会包含您的个人信息。您可以自行启用或禁用此功能。">
-            <controls:SettingsExpander.Footer>
-                <ToggleSwitch IsChecked="{Binding ViewModel.SettingsService.Settings.IsSentryEnabled}"/>
-            </controls:SettingsExpander.Footer>
-        </controls:SettingsExpander>
-        
+
         <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
+            <Button Command="{x:Static views:WelcomeWindow.WelcomeNavigateBackCommand}"
+                    ToolTip.Tip="上一步"
+                    Content="{ci:FluentIcon &#xE108;, FontSize=18}"
+                    Width="48" Height="48"
+                    CornerRadius="24"
+                    Margin="0 8 0 0"/>
             <Button Click="ButtonNext_OnClick"
                     ToolTip.Tip="下一步"
                     Content="{ci:FluentIcon &#xE130;, FontSize=18}"
                     Width="48" Height="48"
                     CornerRadius="24"
-                    Classes="accent" 
+                    Classes="accent"
                     Margin="0 8 0 0"/>
         </StackPanel>
     </StackPanel>

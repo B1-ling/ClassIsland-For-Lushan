@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using ClassIsland.Core.Abstractions.Services;
 using ClassIsland.Models;
 using ClassIsland.Models.Refreshing;
@@ -34,4 +34,5 @@ public partial class WelcomeViewModel(SettingsService settingsService, ITutorial
     [ObservableProperty] private bool _isRefreshingInProgress = false;
     [ObservableProperty] private bool _isOnboarding = false;
     [ObservableProperty] private bool _isManuallyRestarted = false;
+    [ObservableProperty] private bool _isFromPresetPage = false;
 }
